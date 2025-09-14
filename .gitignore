@@ -1,0 +1,72 @@
+# -----------------------------
+# Python
+# -----------------------------
+__pycache__/
+*.py[cod]
+*.so
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# -----------------------------
+# FastAPI / Logs
+# -----------------------------
+logs/
+*.log
+
+# -----------------------------
+# Jupyter (if you test in notebooks)
+# -----------------------------
+.ipynb_checkpoints
+
+# -----------------------------
+# OS / Editor files
+# -----------------------------
+.DS_Store
+Thumbs.db
+
+# VS Code settings (keep workspace config out of git)
+.vscode/
+.history/
+*.code-workspace
+
+# -----------------------------
+# Packaging / Build
+# -----------------------------
+*.egg-info/
+dist/
+build/
+
+# -----------------------------
+# Data (local datasets & samples)
+# -----------------------------
+data/
+*.csv
+*.tsv
+*.xlsx
+*.h5
+*.pkl
+*.npz
+*.zip
+
+# -----------------------------
+# Model files (weights, checkpoints)
+# -----------------------------
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# -----------------------------
+# Caches
+# -----------------------------
+.cache/
+*.pycache
+pytest_cache/
+.tox/
+htmlcov/
+.coverage
