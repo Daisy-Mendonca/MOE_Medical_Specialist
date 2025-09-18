@@ -7,7 +7,7 @@ class ChestExpert:
     def __init__(self):
         # Load pre-trained model fine-tuned on Chest X-ray
         self.model = xrv.models.DenseNet(weights="densenet121-res224-chex")
-        print(type(self.model))
+        #print(type(self.model))
         
         self.model.eval()
 
@@ -19,7 +19,7 @@ class ChestExpert:
 
 
     def predict(self, image_path):
-        image = Image.open(image_path)
+        image = Image.open(image_path).convert('L') 
         image = self.transform(image).unsqueeze(0)  # pre-process this image
         with torch.no_grad():
             outputs = self.model(image)
@@ -27,11 +27,6 @@ class ChestExpert:
         diseases = self.model.pathologies
         results = {d: float(outputs[0, i]) for i, d in enumerate(diseases)}
         return results
-    
-def main():
-    chest_expert = ChestExpert()
 
-if __name__ == "__main__":
-    main()
 
 

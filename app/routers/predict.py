@@ -1,4 +1,4 @@
-from fastapi import APIRouter, UploadFile, File
+from fastapi import APIRouter, UploadFile, File, Form
 from app.services.inference import run_inference
 import shutil
 import os
@@ -6,7 +6,7 @@ import os
 router = APIRouter()
 
 @router.post("/predict")
-async def predict(file: UploadFile = File(...), modality: str = "chest_xray"):
+async def predict(file: UploadFile = File(...), modality: str = Form(...)):
     # Save uploaded file temporarily
     temp_file = f"temp_{file.filename}"
     with open(temp_file, "wb") as buffer:

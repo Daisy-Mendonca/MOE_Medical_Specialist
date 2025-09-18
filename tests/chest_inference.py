@@ -2,8 +2,8 @@ import shutil
 import os
 from app.services.inference import run_inference
 
-image_path = os.path.join("data", "00000001_000.png")
-modality = "chest_xray"
+image_path = os.path.join("data", "image(1).jpg")
+modality = "brain_mri"
 
 # Mimic /predict endpoint logic
 temp_file = f"temp_{os.path.basename(image_path)}"

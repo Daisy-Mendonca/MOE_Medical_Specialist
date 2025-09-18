@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
+import "./UploadForm.css"
 
 const UploadForm = () => {
   const [file, setFile] = useState(null);
@@ -23,7 +24,7 @@ const UploadForm = () => {
 
     try {
         const response = await axios.post("http://127.0.0.1:8000/predict", formData);
-        setResults(response.data);   // ✅ no .predictions
+        setResults(response.data);   // no .predictions
     } catch (error) {
         console.error("Error uploading file", error.response?.data || error.message);
         alert("Prediction failed!");
@@ -31,16 +32,16 @@ const UploadForm = () => {
   };
 
   return (
-    <div className="p-6 bg-gray-100 rounded-lg shadow-md max-w-md mx-auto">
-      <h2 className="text-xl font-bold mb-4">Medical Specialist</h2>
+    <div className="uc1">
+      <h2 className="uc2">Medical Specialist</h2>
 
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form onSubmit={handleSubmit} className="uc3">
         <input type="file" onChange={handleFileChange} accept="image/*" />
 
         <select
           value={modality}
           onChange={(e) => setModality(e.target.value)}
-          className="border p-2 rounded w-full"
+          className="uc4"
         >
           <option value="chest_xray">Chest X-ray</option>
           <option value="brain_mri">Brain MRI</option>
@@ -49,14 +50,14 @@ const UploadForm = () => {
 
         <button
           type="submit"
-          className="w-full bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700"
+          className="uc5"
         >
           Analyze
         </button>
       </form>
 
       {results && (
-        <div className="mt-4 bg-white p-3 rounded shadow">
+        <div className="uc6">
           <h3 className="font-semibold">Results:</h3>
           <ul>
             {Object.entries(results.predictions || {})
